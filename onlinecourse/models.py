@@ -1,3 +1,4 @@
+
 from django.db import models
 from django.utils.timezone import now
 
@@ -53,6 +54,7 @@ class Learner(models.Model):
 
 
 class Question(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, null=True)
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, null=True)
     question_text = models.CharField(max_length=200)
     grade = models.IntegerField(default=50)
@@ -60,10 +62,7 @@ class Question(models.Model):
     def is_get_score(self, selected_ids):
         all_answers = self.choice_set.filter(is_correct=True).count()
         selected_correct = self.choice_set.filter(is_correct=True, id__in=selected_ids).count()
-        if all_answers == selected_correct and selected_correct > 0:
-            return True
-        else:
-            return False
+        return all_answers == selected_correct and selected_correct > 0
 
     def __str__(self):
         return "Question: " + self.question_text
@@ -97,3 +96,6 @@ class Enrollment(models.Model):
 class Submission(models.Model):
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, null=True)
     choices = models.ManyToManyField(Choice)
+
+    def __str__(self):
+        return f"Submission {self.id}"
