@@ -1,11 +1,10 @@
 from django.contrib import admin
-from django.contrib.auth.models import Group, User
-from .models import Question, Choice, Submission
+from .models import Course, Lesson, Instructor, Learner, Question, Choice, Enrollment, Submission
 
 
-class QuestionInline(admin.StackedInline):
-    model = Question
-    extra = 2
+class LessonInline(admin.StackedInline):
+    model = Lesson
+    extra = 5
 
 
 class ChoiceInline(admin.StackedInline):
@@ -13,14 +12,32 @@ class ChoiceInline(admin.StackedInline):
     extra = 2
 
 
+class QuestionInline(admin.StackedInline):
+    model = Question
+    extra = 2
+
+
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
+    list_display = ['question_text', 'grade']
 
 
 class LessonAdmin(admin.ModelAdmin):
-    list_display = ['id']
+    list_display = ['title', 'course', 'order']
 
 
+class CourseAdmin(admin.ModelAdmin):
+    inlines = [LessonInline]
+    list_display = ('name', 'pub_date')
+    list_filter = ['pub_date']
+    search_fields = ['name', 'description']
+
+
+admin.site.register(Course, CourseAdmin)
+admin.site.register(Lesson, LessonAdmin)
+admin.site.register(Instructor)
+admin.site.register(Learner)
 admin.site.register(Question, QuestionAdmin)
 admin.site.register(Choice)
+admin.site.register(Enrollment)
 admin.site.register(Submission)
