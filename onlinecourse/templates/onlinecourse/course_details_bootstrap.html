@@ -3,26 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ course.name }}</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
-<body>
-    <div class="container mt-4">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
                 <h2 class="mb-0">{{ course.name }}</h2>
             </div>
             <div class="card-body">
-                <p class="lead">{{ course.description }}</p>
+                <p class="lead text-muted">{{ course.description }}</p>
                 <hr>
-                <h4 class="mb-3 text-secondary">Lessons</h4>
-                <div class="list-group">
+                <h4 class="mb-3">Lessons</h4>
+                <div class="row">
                     {% for lesson in course.lesson_set.all %}
-                        <div class="list-group-item list-group-item-action mb-2 border rounded">
-                            <h5 class="mb-1 text-primary">{{ lesson.title }}</h5>
-                            <p class="mb-1">{{ lesson.content }}</p>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">{{ lesson.title }}</h5>
+                                    <p class="card-text">{{ lesson.content }}</p>
+                                </div>
+                            </div>
                         </div>
                     {% empty %}
-                        <div class="alert alert-info">No lessons available yet.</div>
+                        <div class="col-12">
+                            <div class="alert alert-warning">No lessons available yet.</div>
+                        </div>
                     {% endfor %}
                 </div>
             </div>
